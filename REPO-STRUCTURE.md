@@ -14,6 +14,7 @@
 | **yyn0210/ledger-app** | 后端服务 | Spring Boot 3.x + PostgreSQL | `main` (生产), `develop` (开发), `feature/*` (功能) |
 | **yyn0210/ledger-app-web** | Web 前端 | Vue3 + Vite + Naive UI | `main` (生产), `develop` (开发), `feature/*` (功能) |
 | **yyn0210/ledger-app-mobile** | 移动端 | uni-app + uView UI | `main` (生产), `develop` (开发), `feature/*` (功能) |
+| **yyn0210/ledger-app-ai** | AI 服务 | Python FastAPI + 大模型 | `main` (生产), `develop` (开发), `feature/*` (功能) |
 | **yyn0210/ledger-app-doc** | 设计文档 | Markdown + Figma | `main` (生产) |
 
 ---
@@ -152,7 +153,53 @@ ledger-app-mobile/
 
 ---
 
-### 4. 设计文档仓库 (yyn0210/ledger-app-doc)
+### 4. AI 服务仓库 (yyn0210/ledger-app-ai)
+
+**仓库地址**: https://github.com/yyn0210/ledger-app-ai
+
+**目录结构**:
+```
+ledger-app-ai/
+├── app/
+│   ├── main.py              # FastAPI 入口
+│   ├── config.py            # 配置管理
+│   ├── api/                 # API 路由
+│   │   ├── ocr.py          # OCR 识别接口
+│   │   ├── stt.py          # 语音 STT 接口
+│   │   ├── nlp.py          # 语义理解接口
+│   │   └── classifier.py   # 智能分类接口
+│   ├── services/            # 业务逻辑
+│   │   ├── qwen_vl.py      # Qwen-VL OCR 服务
+│   │   ├── deepseek.py     # DeepSeek NLP 服务
+│   │   ├── iflytek.py      # 讯飞语音服务
+│   │   └── prompt_mgr.py   # Prompt 模板管理
+│   ├── models/              # 数据模型
+│   ├── utils/               # 工具函数
+│   └── cache/               # 缓存管理 (Redis)
+├── tests/                   # 测试代码
+├── prompts/                 # Prompt 模板
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── README.md
+└── .env*
+```
+
+**核心功能**:
+- 小票 OCR 识别 (Qwen-VL)
+- 截图识别 (Qwen-VL)
+- 语音 STT (讯飞)
+- 语义理解 (DeepSeek)
+- 智能分类推荐
+- Prompt 模板管理
+- 结果缓存优化
+- 多模型路由策略
+
+**提交规范**: 同后端
+
+---
+
+### 5. 设计文档仓库 (yyn0210/ledger-app-doc)
 
 **仓库地址**: https://github.com/yyn0210/ledger-app-doc
 
@@ -242,6 +289,8 @@ feature/* (功能分支，从 develop 创建)
 | Vue | 3.4.x | 前端/移动端 package.json |
 | Naive UI | 2.x | Web 前端 package.json |
 | uni-app | 4.x | 移动端 package.json |
+| FastAPI | 0.109.x | AI 服务 requirements.txt |
+| DashScope | latest | AI 服务 requirements.txt |
 
 ---
 
@@ -280,6 +329,14 @@ git clone https://github.com/yyn0210/ledger-app-mobile.git
 cd ledger-app-mobile
 npm install
 npm run dev:h5  # 或 dev:mp-weixin / dev:app
+```
+
+### AI 服务
+```bash
+git clone https://github.com/yyn0210/ledger-app-ai.git
+cd ledger-app-ai
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 ```
 
 ### 设计文档
